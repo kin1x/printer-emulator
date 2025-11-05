@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package printer.v1;
+
+service PrinterService {
+  rpc Print(PrintRequest) returns (PrintResponse);
+  rpc PrintBulk(PrintBulkRequest) returns (PrintBulkResponse);
+  rpc LastPrinted(LastPrintedRequest) returns (stream LastPrintedResponse);
+}
+
+message PrintRequest {
+  string message = 1;
+  string template = 2;
+}
+
+message PrintResponse {
+  string id = 1;
+}
+
+message PrintBulkRequest {
+  repeated string messages = 1;
+  string template = 2;
+}
+
+message PrintBulkResponse {
+  repeated string ids = 1;
+}
+
+message LastPrintedRequest {}
+
+message LastPrintedResponse {
+  string message = 1;
+  string formatted_message = 2;
+  string timestamp = 3;
+}

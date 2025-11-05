@@ -1,0 +1,25 @@
+{
+  "name": "printer-emulator",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "server": "node src/server.js",
+    "client": "node src/client/printer-client.js",
+    "tcp": "node src/client/tcp-client.js",
+    "test:unit": "node --test test/unit/*.test.js",
+    "test:integration": "node --test test/integration/*.test.js",
+    "test:e2e": "node --test test/e2e/*.test.js",
+    "test": "node --test",
+    "generate": "protoc -I src/proto/ --es_out src/proto/generated --es_opt target=js+dts --connect-es_out src/proto/generated --connect-es_opt target=js+dts src/proto/printer.proto"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^1.10.1",
+    "@connectrpc/connect": "^1.6.1",
+    "@connectrpc/connect-node": "^1.4.0"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.29.0",
+    "@bufbuild/protoc-gen-es": "^1.10.1",
+    "@connectrpc/protoc-gen-connect-es": "^1.6.1"
+  }
+}
